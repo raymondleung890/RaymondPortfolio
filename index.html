@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>梁釗生 Raymond Leung — Graphic Design Portfolio</title>
+
+<!-- =========================================================
+     字型 (Google Fonts)：Space Grotesk / Space Mono / Noto Sans TC
+     ========================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind (僅用於少量排版工具類；主要動態效果為原生 CSS) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+/* =========================================================
+   RAYMOND LEUNG — LAB GRID DESIGN SYSTEM
+   （參考：格線實驗室風格 — 可見網格、角落標記、科技字體、橘色主色）
+   ========================================================= */
+:root{
+  --base:      #E9E8E3;   /* 頁面底：暖灰紙感 */
+  --panel:     #F2F1EC;   /* 面板底 */
+  --white:     #FAF9F6;   /* 卡片白 */
+  --ink:       #141416;
+  --ink-soft:  #5F5F66;
+  --line:      #C9C8C1;   /* 實體格線（1px） */
+
+  --accent:    #F1592A;   /* 主橘 */
+  --kv:        #F1592A;   /* 01 主視覺海報 */
+  --digital:   #0FA3D8;   /* 02 數位社群 */
+  --brand:     #1FA35C;   /* 03 品牌周邊 */
+  --spatial:   #6C4FE0;   /* 04 展場3D */
+
+  --wash:      var(--base);
+
+  --font-tech: "Chakra Petch","Noto Sans TC",sans-serif;   /* 方正科技感標題 */
+  --font-disp: "Space Grotesk","Noto Sans TC",sans-serif;
+  --font-body: "Noto Sans TC","Space Grotesk",sans-serif;
+  --font-mono: "Space Mono",ui-monospace,monospace;
+
+  --ease:        cubic-bezier(.22,1,.36,1);
+  --ease-spring: cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);font-size:14.5px;
+  background:var(--base);color:var(--ink);line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--accent);color:#fff}
+
+/* 紙質噪點 */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mono{font-family:var(--font-mono);letter-spacing:.04em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,3.6vw,44px)}
+
+/* 橘色小方塊（角落標記／項目符號） */
+.sq{display:inline-block;width:8px;height:8px;background:var(--accent);flex:none}
+
+/* =========================================================
+   自訂游標
+   ========================================================= */
+.cursor{
+  position:fixed;top:0;left:0;z-index:9999;pointer-events:none;
+  width:13px;height:13px;border-radius:2px;                /* 方形游標，呼應網格 */
+  border:1.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:width .35s var(--ease),height .35s var(--ease),
+             background-color .35s,border-color .35s,border-radius .35s,opacity .3s;
+  mix-blend-mode:difference;background:transparent;
+}
+.cursor__label{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  color:#fff;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;
+  text-align:center;line-height:1.15;white-space:nowrap;
+}
+.cursor.is-view{width:88px;height:88px;border-radius:50%;background:var(--accent);border-color:transparent;mix-blend-mode:normal}
+.cursor.is-view .cursor__label{opacity:1;transform:scale(1)}
+.cursor.is-hidden{opacity:0}
+body.has-cursor{cursor:none}
+body.has-cursor a,body.has-cursor button,body.has-cursor .work__media,body.has-cursor input,body.has-cursor textarea{cursor:none}
+
+/* =========================================================
+   導覽列（格線頂欄 + 橘色按鈕）
+   ========================================================= */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(18px,3.6vw,44px);height:56px;
+  background:color-mix(in srgb,var(--base) 82%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:color .5s,background .5s,border-color .5s;
+}
+.nav__brand{display:flex;align-items:center;gap:10px}
+.nav__logo{
+  width:28px;height:28px;border-radius:7px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-tech);font-weight:700;font-size:12px;color:#fff;letter-spacing:.02em;
+}
+.nav__brand .en{font-family:var(--font-tech);font-weight:700;font-size:13px;letter-spacing:.1em}
+.nav__links{display:flex;gap:20px;align-items:center}
+.nav__links a{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;position:relative;padding:4px 0;opacity:.8;transition:opacity .3s,color .3s}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .3s}
+.nav__links a:hover{opacity:1}
+.nav__links a:hover::after{width:100%}
+.nav__contact{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  background:var(--accent);color:#fff !important;border-radius:8px;
+  padding:8px 16px !important;opacity:1 !important;
+  transition:transform .3s var(--ease-spring),filter .3s !important;
+}
+.nav__contact::after{display:none !important}
+.nav__contact:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:860px){.nav__links a:not(.nav__contact){display:none}}
+
+/* =========================================================
+   HERO — 巨型標題 + 分類格
+   ========================================================= */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px clamp(18px,3.6vw,44px) 40px;
+  background:var(--wash);
+  transition:background-color .7s cubic-bezier(.4,0,.2,1),color .7s;
+  overflow:hidden;
+}
+/* 背景大網格線（深/淺兩層，懸停切色時交叉淡入） */
+.hero::before,.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(to right,transparent 0 calc(min(12vw,150px) - 1px),currentColor calc(min(12vw,150px) - 1px) min(12vw,150px)),
+    repeating-linear-gradient(to bottom,transparent 0 calc(min(12vw,150px) - 1px),currentColor calc(min(12vw,150px) - 1px) min(12vw,150px));
+}
+.hero::before{color:rgba(20,20,22,.065);opacity:1;transition:opacity .7s}
+.hero::after{color:rgba(255,255,255,.14);opacity:0;transition:opacity .7s}
+.hero.is-active::before{opacity:0}
+.hero.is-active::after{opacity:1}
+.hero.is-active{color:#fff}
+
+.hero__eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;position:relative;z-index:5;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+}
+.hero__eyebrow .dim{opacity:.5}
+.hero.is-active .sq{background:#fff}
+
+/* 巨型科技字標題 */
+.hero__title{
+  position:relative;z-index:5;
+  font-family:var(--font-tech);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2.8rem,11.5vw,8.6rem);line-height:.94;letter-spacing:-.015em;
+  margin-bottom:clamp(20px,4vh,40px);
+  display:flex;align-items:baseline;gap:.18em;flex-wrap:wrap;
+}
+.hero__title .tm{font-size:.22em;letter-spacing:.1em;opacity:.55;font-weight:600}
+
+.hero__list{list-style:none;position:relative;z-index:5;border:1px solid var(--line);background:color-mix(in srgb,var(--white) 55%,transparent);backdrop-filter:blur(2px);transition:border-color .6s,background .6s}
+.hero.is-active .hero__list{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+/* 角落標記 */
+.hero__list::before,.hero__list::after{
+  content:"";position:absolute;width:8px;height:8px;background:var(--accent);z-index:6;transition:background .5s;
+}
+.hero__list::before{top:-4px;left:-4px}
+.hero__list::after{top:-4px;right:-4px}
+.hero.is-active .hero__list::before,.hero.is-active .hero__list::after{background:#fff}
+
+.hero__row{
+  display:flex;align-items:center;gap:clamp(10px,2.2vw,26px);
+  padding:clamp(10px,1.5vh,15px) clamp(14px,2vw,24px);
+  border-top:1px solid var(--line);
+  transition:opacity .4s,background .4s,border-color .6s;position:relative;
+}
+.hero__row:first-child{border-top:none}
+.hero.is-active .hero__row{border-color:rgba(255,255,255,.28)}
+.hero__list.is-hovering .hero__row:not(:hover){opacity:.32}
+.hero__row:hover{background:rgba(255,255,255,.1)}
+
+.hero__chip{width:12px;height:12px;border-radius:3px;flex:none;transition:transform .4s var(--ease-spring)}
+.hero__row:hover .hero__chip{transform:rotate(45deg) scale(1.15)}
+.hero__idx{font-family:var(--font-mono);font-size:clamp(10px,.95vw,12px);width:24px;flex:none;opacity:.55}
+.hero__name{
+  font-family:var(--font-tech);font-weight:700;text-transform:uppercase;
+  font-size:clamp(1.15rem,3vw,2.15rem);line-height:1.06;letter-spacing:0;
+  transition:transform .45s var(--ease);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.hero__name .en{font-family:var(--font-mono);font-weight:400;font-size:clamp(.58rem,.9vw,.72rem);opacity:.55;letter-spacing:.06em;text-transform:none}
+.hero__row:hover .hero__name{transform:translateX(clamp(5px,1vw,16px))}
+.hero__count{margin-left:auto;font-family:var(--font-tech);font-weight:600;font-size:clamp(12px,1.1vw,15px);flex:none;opacity:.75}
+.hero__arrow{flex:none;font-size:clamp(15px,1.6vw,20px);transform:translateX(-8px);opacity:0;transition:opacity .4s,transform .4s}
+.hero__row:hover .hero__arrow{opacity:1;transform:translateX(0)}
+
+.hero__foot{
+  margin-top:clamp(16px,3.5vh,30px);display:flex;justify-content:space-between;align-items:flex-end;
+  gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.05em;
+  position:relative;z-index:5;
+}
+.hero__scroll{display:flex;align-items:center;gap:10px;opacity:.7}
+.hero__scroll .bar{width:36px;height:1.5px;background:currentColor;position:relative;overflow:hidden}
+.hero__scroll .bar::after{content:"";position:absolute;inset:0;background:var(--accent);animation:slidebar 2.4s ease-in-out infinite}
+.hero.is-active .hero__scroll .bar::after{background:#fff}
+@keyframes slidebar{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* =========================================================
+   合作夥伴 跑馬燈（格線帶）
+   ========================================================= */
+.partners{
+  position:relative;z-index:2;overflow:hidden;background:var(--white);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.partners__label{
+  position:absolute;left:0;top:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;
+  padding:0 18px;background:var(--white);border-right:1px solid var(--line);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.partners__track{display:flex;width:max-content;animation:marq 30s linear infinite}
+.partners:hover .partners__track{animation-play-state:paused}
+.partners__item{
+  display:flex;align-items:center;gap:14px;white-space:nowrap;
+  padding:15px 30px;border-right:1px solid var(--line);
+  font-family:var(--font-tech);font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;
+}
+.partners__item .sq{width:7px;height:7px;border-radius:2px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   類別區塊 + 格線卡片
+   ========================================================= */
+.section{padding:clamp(46px,7vh,84px) 0;position:relative;z-index:2}
+.section__head{
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  margin-bottom:clamp(20px,3.5vh,34px);
+  padding:clamp(16px,2vw,24px);
+  border:1px solid var(--line);background:var(--white);
+}
+/* 角落標記（顏色跟隨類別，由 JS inline --accent-cat 提供） */
+.section__head::before,.section__head::after{
+  content:"";position:absolute;width:8px;height:8px;background:var(--accent-cat,var(--accent));
+}
+.section__head::before{top:-4px;left:-4px}
+.section__head::after{bottom:-4px;right:-4px}
+
+.section__title{display:flex;flex-direction:column;gap:8px;max-width:560px}
+.section__kicker{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.section__swatch{width:10px;height:10px;border-radius:2px}
+.section__h{font-family:var(--font-tech);font-weight:700;text-transform:uppercase;font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.1}
+.section__h .en{display:block;font-family:var(--font-mono);font-weight:400;font-size:clamp(.62rem,.9vw,.72rem);opacity:.5;margin-top:5px;letter-spacing:.04em;text-transform:none}
+.section__intro{color:var(--ink-soft);font-size:13px;max-width:470px}
+.section__count{
+  font-family:var(--font-tech);font-weight:700;
+  font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.85;flex:none;
+  color:var(--accent-cat,var(--accent));opacity:.9;
+}
+
+/* 卡片：1px 格線網格（gap 當作線） */
+.grid{
+  display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+}
+.work{position:relative;background:var(--white)}
+
+.work__media{
+  display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:none;
+  text-align:left;color:inherit;font:inherit;cursor:pointer;background:var(--white);
+  transition:background .4s;
+}
+.work__media:hover{background:#fff}
+
+/* 縮圖區：置中留白呈現 */
+.work__thumb{
+  position:relative;aspect-ratio:16/10;
+  background:
+    repeating-linear-gradient(to right,transparent 0 39px,rgba(20,20,22,.045) 39px 40px),
+    repeating-linear-gradient(to bottom,transparent 0 39px,rgba(20,20,22,.045) 39px 40px),
+    linear-gradient(155deg,#efeee9,#e6e5df);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,2vw,26px);overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.work__thumb img{
+  width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;
+  border-radius:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.3);
+  transition:transform .6s var(--ease-spring);
+}
+.work__media:hover .work__thumb img{transform:scale(1.04)}
+/* 懸停角落標記（跟隨類別色） */
+.work__thumb::before,.work__thumb::after{
+  content:"";position:absolute;width:7px;height:7px;background:var(--accent,var(--kv));
+  opacity:0;transition:opacity .35s;z-index:2;
+}
+.work__thumb::before{top:8px;left:8px}
+.work__thumb::after{bottom:8px;right:8px}
+.work__media:hover .work__thumb::before,.work__media:hover .work__thumb::after{opacity:1}
+
+.work__zoom{
+  position:absolute;top:10px;right:10px;z-index:3;width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;
+  background:var(--accent,var(--kv));
+  opacity:0;transform:scale(.7);transition:opacity .35s var(--ease),transform .35s var(--ease-spring);
+}
+.work__media:hover .work__zoom{opacity:1;transform:scale(1)}
+
+.work__body{
+  display:flex;flex-direction:column;gap:5px;flex:1;
+  padding:clamp(14px,1.5vw,18px) clamp(14px,1.5vw,20px);
+}
+.work__eyebrow{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent,var(--kv));
+}
+.work__eyebrow::before{content:"";width:7px;height:7px;background:currentColor;flex:none}
+.work__name{font-family:var(--font-tech);font-weight:700;font-size:clamp(.98rem,1.3vw,1.18rem);line-height:1.18;color:var(--ink);text-transform:uppercase}
+.work__sub{font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.work__foot{
+  margin-top:auto;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:11.5px;color:var(--ink-soft);border-top:1px dashed var(--line);
+}
+.work__foot .client{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em}
+.work__foot .cta{font-weight:700;font-family:var(--font-mono);font-size:11px;color:var(--accent,var(--kv));white-space:nowrap}
+.work__media:hover .work__foot .cta{text-decoration:underline;text-underline-offset:3px}
+
+/* 進場動畫 */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   燈箱（毛玻璃 + 角落標記）
+   ========================================================= */
+body.no-scroll{overflow:hidden}
+.lightbox{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,4vw,56px);
+  background:rgba(12,12,14,.66);
+  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+  opacity:0;visibility:hidden;
+  transition:opacity .55s var(--ease),visibility .55s;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lb__figure{
+  margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;
+  max-width:min(1080px,94vw);
+  transform:scale(.92) translateY(14px);opacity:0;
+  transition:transform .6s var(--ease-spring),opacity .5s var(--ease);
+}
+.lightbox.open .lb__figure{transform:none;opacity:1}
+.lb__imgwrap{
+  position:relative;border-radius:6px;overflow:visible;
+  box-shadow:0 50px 120px -30px rgba(0,0,0,.7);
+  max-height:72vh;background:#141416;
+}
+.lb__imgwrap::before,.lb__imgwrap::after{ /* 角落標記 */
+  content:"";position:absolute;width:9px;height:9px;background:var(--accent);z-index:4;
+}
+.lb__imgwrap::before{top:-5px;left:-5px}
+.lb__imgwrap::after{bottom:-5px;right:-5px}
+.lb__img{display:block;max-height:72vh;width:auto;max-width:100%;object-fit:contain;border-radius:6px;opacity:0;transition:opacity .45s var(--ease)}
+
+.lb__cap{
+  display:flex;align-items:center;gap:14px;width:100%;max-width:720px;
+  padding:14px 18px;border-radius:10px;color:#EDEDEF;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.lb__swatch{width:10px;height:40px;border-radius:3px;flex:none}
+.lb__captext{flex:1;min-width:0}
+.lb__captext h3{font-family:var(--font-tech);font-weight:700;font-size:16.5px;line-height:1.2;text-transform:uppercase}
+.lb__meta{font-family:var(--font-mono);font-size:10px;opacity:.6;margin:3px 0 5px}
+.lb__concept{font-size:12.5px;color:#B8B8BE;line-height:1.5}
+.lb__count{flex:none;font-family:var(--font-tech);font-weight:600;font-size:12px;opacity:.6;align-self:flex-start}
+
+.lb__close,.lb__nav{
+  position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;
+  color:#fff;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:background .3s var(--ease),transform .3s var(--ease-spring);
+}
+.lb__close{top:clamp(14px,3vw,28px);right:clamp(14px,3vw,28px);width:44px;height:44px;font-size:16px}
+.lb__nav{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:26px;line-height:0;padding-bottom:3px}
+.lb__prev{left:clamp(10px,2.5vw,32px)}
+.lb__next{right:clamp(10px,2.5vw,32px)}
+.lb__close:hover,.lb__nav:hover{background:var(--accent);border-color:var(--accent)}
+.lb__close:hover{transform:scale(1.06)}
+.lb__prev:hover,.lb__next:hover{transform:translateY(-50%) scale(1.06)}
+@media(max-width:680px){
+  .lb__nav{width:44px;height:44px;font-size:22px}
+  .lb__cap{flex-wrap:wrap}
+  .lb__count{order:-1;width:100%}
+}
+
+/* =========================================================
+   裝置外框（iPhone 風格）
+   ========================================================= */
+.work__media.is-phone .work__thumb{background:
+  repeating-linear-gradient(to right,transparent 0 39px,rgba(20,20,22,.05) 39px 40px),
+  repeating-linear-gradient(to bottom,transparent 0 39px,rgba(20,20,22,.05) 39px 40px),
+  linear-gradient(150deg,#eceff4,#e0e4ea)}
+.phone{
+  position:relative;height:90%;width:auto;aspect-ratio:9/19.2;margin:0 auto;
+  background:#0d0d10;border-radius:24px;padding:6px;
+  box-shadow:0 0 0 2px #303036,0 18px 34px -14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.06);
+  transition:transform .7s var(--ease-spring);
+}
+.work__media:hover .phone{transform:scale(1.04)}
+.phone__screen{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#000}
+.phone__screen img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:10px;background:#0d0d10;border-radius:8px;z-index:2}
+.phone::after{content:"";position:absolute;right:-2px;top:34%;width:2px;height:14%;background:#303036;border-radius:2px}
+
+.lb__imgwrap.is-phone{
+  aspect-ratio:9/19.2;height:min(72vh,660px);width:auto;
+  padding:10px;background:#0d0d10;border-radius:40px;
+  box-shadow:0 0 0 2px #303036,0 50px 120px -30px rgba(0,0,0,.7);
+}
+.lb__imgwrap.is-phone .lb__img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:31px}
+.lb__imgwrap.is-phone::before{
+  top:18px;left:50%;transform:translateX(-50%);
+  width:30%;height:18px;background:#0d0d10;border-radius:12px;
+}
+.lb__imgwrap.is-phone::after{display:none}
+
+/* =========================================================
+   聯絡區塊（深色 + 網格 + 四色光暈）
+   ========================================================= */
+.contact{
+  background:#131316;color:#EDEDEF;position:relative;z-index:2;
+  padding:clamp(58px,9vh,104px) 0;overflow:hidden;
+  border-top:1px solid var(--line);
+}
+.contact::before{
+  content:"";position:absolute;top:-30%;left:50%;width:120%;height:80%;transform:translateX(-50%);
+  background:
+    radial-gradient(closest-side,rgba(241,89,42,.16),transparent 70%) 12% 40%/40% 60% no-repeat,
+    radial-gradient(closest-side,rgba(15,163,216,.15),transparent 70%) 88% 20%/40% 60% no-repeat,
+    radial-gradient(closest-side,rgba(31,163,92,.12),transparent 70%) 40% 100%/40% 60% no-repeat,
+    radial-gradient(closest-side,rgba(108,79,224,.15),transparent 70%) 68% 90%/40% 60% no-repeat;
+  filter:blur(10px);pointer-events:none;
+}
+.contact::after{ /* 暗色格線 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(to right,transparent 0 calc(min(12vw,150px) - 1px),rgba(255,255,255,.05) calc(min(12vw,150px) - 1px) min(12vw,150px)),
+    repeating-linear-gradient(to bottom,transparent 0 calc(min(12vw,150px) - 1px),rgba(255,255,255,.05) calc(min(12vw,150px) - 1px) min(12vw,150px));
+}
+.contact__inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4.5vw,60px)}
+@media(max-width:860px){.contact__inner{grid-template-columns:1fr}}
+.contact__lead .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8B8B92;margin-bottom:16px}
+.contact__lead .eyebrow::before{content:"";width:8px;height:8px;background:var(--accent)}
+.contact__lead h2{font-family:var(--font-tech);font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.12;margin-bottom:18px}
+.contact__lead p{color:#A6A6AD;max-width:390px;font-size:13px}
+.contact__details{margin-top:28px;display:flex;flex-direction:column;gap:11px}
+.contact__details a{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;color:#CFCFD4;width:fit-content}
+.contact__details a .k{color:#6B6B72;width:64px;flex:none}
+.contact__details a:hover .v{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+.form{display:flex;flex-direction:column;gap:15px}
+.field{position:relative;border-radius:10px}
+.field::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;
+  background:linear-gradient(90deg,var(--kv),var(--digital),var(--brand),var(--spatial),var(--kv));
+  background-size:200% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.field:focus-within::before{opacity:1;animation:borderflow 3.5s linear infinite}
+@keyframes borderflow{to{background-position:200% 50%}}
+.field input,.field textarea{
+  width:100%;background:#1A1A1E;border:1px solid #2C2C33;border-radius:10px;
+  color:#EDEDEF;font-family:var(--font-body);font-size:13.5px;
+  padding:12px 14px;transition:border-color .3s,background .3s;resize:vertical;
+}
+.field input::placeholder,.field textarea::placeholder{color:#6B6B72}
+.field input:focus,.field textarea:focus{outline:none;border-color:transparent;background:#161619}
+.field label{
+  position:absolute;top:-8px;left:13px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;
+  background:#131316;padding:0 6px;color:#8B8B92;
+}
+.field:focus-within label{color:#EDEDEF}
+
+.send{
+  position:relative;overflow:hidden;align-self:flex-start;
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.05em;font-weight:700;
+  color:#fff;background:var(--accent);border:none;border-radius:10px;
+  padding:12px 24px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;
+  transition:transform .3s var(--ease-spring),filter .3s;
+}
+.send span{position:relative;z-index:2;transition:color .35s}
+.send::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--spatial),var(--digital));transform:translateY(101%);transition:transform .4s var(--ease)}
+.send:hover::after{transform:translateY(0)}
+.send:hover{transform:translateY(-1px)}
+.send:active{transform:scale(.97)}
+.form__note{font-size:12px;color:#7CCF9B;font-family:var(--font-mono);opacity:0;transition:opacity .4s;min-height:18px}
+.form__note.show{opacity:1}
+
+.footer{background:#131316;color:#6B6B72;position:relative;z-index:2;
+  padding:22px clamp(18px,3.6vw,44px) 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11px;border-top:1px solid #26262C}
+.footer a:hover{color:#EDEDEF}
+
+/* =========================================================
+   無障礙 / 響應式 / 減少動態
+   ========================================================= */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+@media(pointer:coarse){.cursor{display:none}body.has-cursor{cursor:auto}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+  .cursor{display:none}
+  .partners__track{animation:none !important}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 自訂游標 -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor__label" id="cursorLabel">查看作品</span>
+</div>
+
+<!-- 導覽列 -->
+<nav class="nav" id="nav">
+  <a class="nav__brand" href="#top">
+    <span class="nav__logo">RL</span>
+    <span class="en">RAYMOND&nbsp;LEUNG</span>
+  </a>
+  <div class="nav__links" id="navLinks">
+    <!-- 類別連結由 JS 產生 -->
+    <a class="nav__contact" href="#contact">聯絡 · CONTACT</a>
+  </div>
+</nav>
+
+<!-- ============ HERO 分類巨幕 ============ -->
+<header class="hero" id="top">
+  <div class="wrap" style="width:100%">
+    <div class="hero__eyebrow">
+      <span class="sq"></span>
+      <span>Graphic Design Portfolio</span>
+      <span class="dim">/ 2015 — 2025 · 28 Projects</span>
+    </div>
+
+    <h1 class="hero__title">PORTFOLIO<span class="tm">/ RAYMOND LEUNG</span></h1>
+
+    <ul class="hero__list" id="heroList" aria-label="作品分類">
+      <!-- 由 JS 依 CATS 產生 -->
+    </ul>
+
+    <div class="hero__foot">
+      <div class="hero__scroll"><span class="bar"></span><span>向下滾動 · SCROLL</span></div>
+      <div>將游標移到分類上 — 背景會回應該分類的色彩</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 合作客戶 跑馬燈 ============ -->
+<div class="partners" aria-label="合作客戶">
+  <div class="partners__label"><span class="sq"></span>CLIENTS</div>
+  <div class="partners__track" id="partnersTrack"><!-- 由 JS 產生（重複兩份以無縫循環） --></div>
+</div>
+
+<!-- ============ 作品區塊（由 JS 產生） ============ -->
+<main id="workRoot"></main>
+
+<!-- ============ 聯絡區塊 ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact__inner">
+    <div class="contact__lead">
+      <p class="eyebrow">Let's work together</p>
+      <h2>一起打造<br>下一個作品</h2>
+      <p>不論是政府宣傳計劃、品牌識別、展場空間還是活動視覺，都歡迎聊聊。留下訊息，我會盡快回覆。</p>
+      <div class="contact__details">
+        <!-- TODO: 替換成你的真實聯絡方式 -->
+        <a href="mailto:hello@raymondleung.design"><span class="k">Email</span><span class="v">hello@raymondleung.design</span></a>
+        <a href="tel:+85200000000"><span class="k">Phone</span><span class="v">+852 0000 0000</span></a>
+        <a href="#" target="_blank" rel="noopener"><span class="k">Behance</span><span class="v">behance.net/raymondleung</span></a>
+        <a href="#" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@raymond.designs</span></a>
+      </div>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="f-name">姓名 / NAME</label>
+        <input id="f-name" name="name" type="text" placeholder="你的稱呼" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-email">電郵 / EMAIL</label>
+        <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-msg">訊息 / MESSAGE</label>
+        <textarea id="f-msg" name="message" rows="5" placeholder="想聊聊哪個項目？" required></textarea>
+      </div>
+      <button class="send" type="submit"><span>送出訊息 →</span></button>
+      <p class="form__note" id="formNote">收到了，謝謝你的訊息 — 我會盡快回覆。</p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2025 梁釗生 Raymond Leung — Graphic Design Portfolio</span>
+  <a href="#top">回到頂部 ↑</a>
+</footer>
+
+<!-- ============ 燈箱：點擊作品放大檢視 ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品放大檢視" aria-hidden="true">
+  <button class="lb__close" id="lbClose" type="button" aria-label="關閉檢視">✕</button>
+  <button class="lb__nav lb__prev" id="lbPrev" type="button" aria-label="上一件作品">‹</button>
+  <button class="lb__nav lb__next" id="lbNext" type="button" aria-label="下一件作品">›</button>
+  <figure class="lb__figure" id="lbFigure">
+    <div class="lb__imgwrap" id="lbWrap">
+      <img class="lb__img" id="lbImg" src="" alt="">
+    </div>
+    <figcaption class="lb__cap">
+      <span class="lb__swatch" id="lbSwatch"></span>
+      <div class="lb__captext">
+        <h3 id="lbTitle"></h3>
+        <p class="lb__meta" id="lbMeta"></p>
+        <p class="lb__concept" id="lbConcept"></p>
+      </div>
+      <span class="lb__count mono" id="lbCount"></span>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+/* =============================================================
+   資料層 —— 【要換成自己的作品，改這裡就好】
+   -------------------------------------------------------------
+   CATS  ：四個核心類別（名稱、代表色、英文副標、簡介）
+   WORKS ：每一件作品（所屬類別 cat、標題、年份/客戶、設計理念、圖片高度 h）
+   -------------------------------------------------------------
+   圖片說明：
+   目前 img 使用 picsum.photos 高品質預位圖，確保「開啟即可預覽」。
+   之後替換時，把每件作品的  img:  改成你自己的圖片路徑即可，例如：
+        img: "./works/national-day.jpg"
+   或改成任一 Unsplash 連結，例如：
+        img: "https://images.unsplash.com/photo-xxxxxxxx?w=800&q=80"
+   （h 值決定該圖在瀑布流中的高度比例，可自由調整讓版面錯落。）
+   ============================================================= */
+
+const CATS = [
+  { id:'kv',      idx:'01', zh:'主視覺與海報平面廣告', en:'Key Visuals & Print Advertising',
+    color:'var(--kv)',      wash:'#E8471C',
+    intro:'政府與品牌宣傳的核心畫面，橫跨報章、港鐵、巴士車身與戶外燈箱。' },
+  { id:'digital', idx:'02', zh:'數位廣告與社群媒體',   en:'Digital & Social',
+    color:'var(--digital)', wash:'#0B8BB8',
+    intro:'為手機 App 與線上購物平台量身設計的橫幅，在滑動之間抓住視線。' },
+  { id:'brand',   idx:'03', zh:'品牌識別與周邊商品',   en:'Brand Identity & Merchandise',
+    color:'var(--brand)',   wash:'#1F8A4C',
+    intro:'從標誌、宣傳單張到可帶走的實體物件，讓訊息延伸進日常生活。' },
+  { id:'spatial', idx:'04', zh:'展場空間與 3D 立體設計', en:'Spatial & 3D Design',
+    color:'var(--spatial)', wash:'#5A3FC0',
+    intro:'以 3D 建模預覽真實空間，把展位、陳列架、活動道具與場景一次到位。' },
+];
+
+const WORKS = [
+  /* ---------- 01 主視覺與海報平面廣告 (10) ---------- */
+  { cat:'kv', slug:'kv-nationalday', tag:'Promotion', year:'2024', titleEn:'75th Anniversary of the PRC',
+    titleZh:'國慶回收額外賞 — National Day Recycling Bonus 主視覺海報', client:'Environmental Protection Department',
+    concept:'慶祝建國 75 周年，以火紅節慶主視覺結合回收獎賞訊息。', h:1180 },
+  { cat:'kv', slug:'kv-election', tag:'Promotion', year:'2023', titleEn:'District Council Election Fun Day',
+    titleZh:'區選繽紛額外賞 — 投票日回收活動宣傳海報', client:'Environmental Protection Department',
+    concept:'把區議會選舉日與社區回收活動串連，鼓勵投票也順手回收。', h:780 },
+  { cat:'kv', slug:'kv-booth', tag:'Promotion', year:'2024', titleEn:'GREEN@COMMUNITY Booth Posters',
+    titleZh:'回收嘉年華及智能回收推廣車活動海報系列', client:'Environmental Protection Department',
+    concept:'GREEN@COMMUNITY 攤位遊戲海報，用插畫營造嘉年華氣氛。', h:1000 },
+  { cat:'kv', slug:'kv-mtrdoor', tag:'Promotion', year:'2022', titleEn:'MTR Door Sticker',
+    titleZh:'港鐵車門貼 — 疫苗接種宣傳', client:'Department of Health',
+    concept:'車廂門上的疫苗接種宣傳，趁乘客等待時傳遞訊息。', h:900 },
+  { cat:'kv', slug:'kv-tubecard', tag:'Promotion', year:'2022', titleEn:'MTR Tube Card',
+    titleZh:'港鐵車廂長條橫幅廣告', client:'Department of Health',
+    concept:'長條橫幅廣告，在狹長版面內清楚帶出接種呼籲。', h:600 },
+  { cat:'kv', slug:'kv-newspaper', tag:'Promotion', year:'2021', titleEn:'Newspaper Advertisement',
+    titleZh:'長者肺炎球菌疫苗報章版', client:'Department of Health',
+    concept:'肺炎球菌疫苗資訊的報章版面，資訊層次清晰易讀。', h:1240 },
+  { cat:'kv', slug:'kv-bus', tag:'Promotion', year:'2021', titleEn:'Bus Body T-Shape',
+    titleZh:'雙層巴士車身廣告', client:'Department of Health',
+    concept:'雙層巴士車身廣告，遠距亦能辨識的預防感染主視覺。', h:760 },
+  { cat:'kv', slug:'kv-posters', tag:'Promotion', year:'2021–2023', titleEn:'Vaccination Poster Series',
+    titleZh:'流感、肺炎球菌、猴痘疫苗系列海報', client:'Department of Health',
+    concept:'流感、肺炎球菌、猴痘疫苗的系列海報，統一而有彈性。', h:1120 },
+  { cat:'kv', slug:'kv-4sheet', tag:'Promotion', year:'2021', titleEn:'Bus Shelter 4-Sheet',
+    titleZh:'巴士候車亭燈箱廣告', client:'Department of Health',
+    concept:'候車亭燈箱廣告，善用發光媒介強化家庭接種畫面。', h:980 },
+  { cat:'kv', slug:'kv-vss', tag:'Promotion', year:'2022', titleEn:'VSS Wall Sticker',
+    titleZh:'眼鏡店大型牆身貼畫', client:'Department of Health',
+    concept:'眼鏡店大型牆身貼畫，把零售空間轉化為宣傳載體。', h:860 },
+
+  /* ---------- 02 數位廣告與社群媒體 (2) ---------- */
+  { cat:'digital', slug:'dg-kmb', tag:'Promotion', year:'2022', titleEn:'KMB App Banner', device:'phone',
+    titleZh:'九巴 App 底部橫幅廣告', client:'Department of Health',
+    concept:'App 底部橫幅，在乘客查看路線時自然帶入接種訊息。', h:1200 },
+  { cat:'digital', slug:'dg-hktv', tag:'Promotion', year:'2022', titleEn:'HKTVmall Banner', device:'phone',
+    titleZh:'購物 App 頂部橫幅廣告', client:'Department of Health',
+    concept:'購物 App 頂部橫幅，於瀏覽商品的黃金位置吸引目光。', h:1200 },
+
+  /* ---------- 03 品牌識別與周邊商品 (5) ---------- */
+  { cat:'brand', slug:'br-panda', tag:'Branding', year:'2019', titleEn:'Panda Engineering Co.',
+    titleZh:'熊貓 × 工程 品牌識別與名片設計', client:'Panda Engineering Co.',
+    concept:'把熊貓意象融入工程公司標誌，並延伸出成套名片。', h:1000 },
+  { cat:'brand', slug:'br-flyer', tag:'Promotion', year:'2023', titleEn:'Community Recycling Flyer',
+    titleZh:'綠在區區 社區回收網絡單張', client:'Environmental Protection Department',
+    concept:'GREEN@COMMUNITY 資訊摺頁，讓市民快速查到回收地點。', h:900 },
+  { cat:'brand', slug:'br-leaflet', tag:'Promotion', year:'2021', titleEn:'Vaccination Leaflet',
+    titleZh:'診所派發疫苗宣傳摺頁', client:'Department of Health',
+    concept:'診所派發的摺頁 leaflet，用問答方式解說接種安排。', h:1180 },
+  { cat:'brand', slug:'br-bag', tag:'Promotion', year:'2025', titleEn:'Foldable Bag & Toys',
+    titleZh:'攤位派發環保周邊 — 摺疊袋與公仔', client:'Environmental Protection Department',
+    concept:'攤位派發的環保周邊，把吉祥物化為可帶走的日常物件。', h:820 },
+  { cat:'brand', slug:'br-towel', tag:'Promotion', year:'2024', titleEn:'Recycling Towel',
+    titleZh:'回收符號圖案 環保毛巾', client:'Environmental Protection Department',
+    concept:'把回收符號圖案化為織紋，讓宣傳品也具備實用價值。', h:1240 },
+
+  /* ---------- 04 展場空間與 3D 立體設計 (11) ---------- */
+  { cat:'spatial', slug:'sp-bears', tag:'3D Modeling', year:'2019', titleEn:'Bears & Friends',
+    titleZh:'K11 糖果店 3D 場景建模', client:'K11 Art Mall',
+    concept:'糖果店期間限定店的 3D 建模，先於現場落地前預覽效果。', h:900 },
+  { cat:'spatial', slug:'sp-dishi', tag:'3D Modeling', year:'2016', titleEn:'Dishi Impex Limited',
+    titleZh:'珠寶品牌展位 3D 建模', client:'Dishi Impex Limited',
+    concept:'珠寶品牌展位建模，以冷冽藍白襯托鑽石質感。', h:1160 },
+  { cat:'spatial', slug:'sp-singular', tag:'3D Modeling', year:'2016', titleEn:'Singular Optical',
+    titleZh:'護眼品牌展位 3D 建模', client:'Singular Optical (Shanghai)',
+    concept:'護眼品牌展位，以流動藍光線條營造科技氛圍。', h:820 },
+  { cat:'spatial', slug:'sp-abbott15', tag:'Exhibition', year:'2015', titleEn:'Abbott Booth',
+    titleZh:'FreeStyle 血糖機展位', client:'Abbott',
+    concept:'FreeStyle 血糖機展位，左側說明書、右側功能展示。', h:1000 },
+  { cat:'spatial', slug:'sp-abbott17', tag:'Exhibition', year:'2017', titleEn:'Abbott Booth',
+    titleZh:'FreeStyle 展位改版', client:'Abbott',
+    concept:'展位改版，加入互動陳列柱強化產品體驗動線。', h:760 },
+  { cat:'spatial', slug:'sp-qeh', tag:'Promotion', year:'2017', titleEn:'QEH Product Display Rack',
+    titleZh:'醫院產品陳列架設計', client:'Abbott',
+    concept:'醫院內的產品陳列架設計，以山景背板統整貨架視覺。', h:1220 },
+  { cat:'spatial', slug:'sp-cart', tag:'Promotion', year:'2023', titleEn:'Mobile Display Counter',
+    titleZh:'垃圾收費流動宣傳陳列櫃', client:'Environmental Protection Department',
+    concept:'垃圾收費流動展櫃外觀，可拆組推行至各社區推廣。', h:880 },
+  { cat:'spatial', slug:'sp-prop23', tag:'Event', year:'2023', titleEn:'SIV Campaign Props',
+    titleZh:'流感疫苗推廣拍照道具', client:'Department of Health',
+    concept:'拍照打卡道具，為健康推廣活動增添趣味與擴散力。', h:940 },
+  { cat:'spatial', slug:'sp-prop22', tag:'Event', year:'2022', titleEn:'SIV Campaign Props',
+    titleZh:'流感疫苗推廣拍照道具', client:'Department of Health',
+    concept:'手持標語道具，讓合照畫面自然帶出接種訊息。', h:1040 },
+  { cat:'spatial', slug:'sp-sword', tag:'Event', year:'2018', titleEn:'Global Phone',
+    titleZh:'HKBN × TVB 發布會寶劍道具', client:'HKBN × TVB',
+    concept:'發布會三把寶劍，象徵三方合作的「零漫遊·走全球」計劃。', h:800 },
+  { cat:'spatial', slug:'sp-sedan', tag:'Event', year:'2016', titleEn:'Sedan Chair Race',
+    titleZh:'山頂抬轎慈善賽 轎身設計', client:'Sedan Chair Race Charities Fund',
+    concept:'山頂抬轎慈善賽，為兩個慈善機構設計轎身外觀造型。', h:1120 },
+];
+
+/* 影像網址：
+   ★ 想用自己的圖 → 在該作品資料加上 img:'你的圖片路徑'，這裡就會優先用它。
+   沒有 img 時，才用 picsum 預位圖（thumb=800寬、large=1400寬，同一 seed → 同一張）。 */
+function imgUrl(w, kind){
+  if(w.img) return w.img;                 // ← 有自訂圖片就直接用（縮圖與放大共用）
+  const ratio = w.h / 800;
+  if(kind === 'large'){ const W = 1400; return `https://picsum.photos/seed/${w.slug}/${W}/${Math.round(W*ratio)}`; }
+  return `https://picsum.photos/seed/${w.slug}/800/${w.h}`;
+}
+
+/* =============================================================
+   渲染：Hero 分類列 + 導覽連結 + 各類別作品區塊
+   ============================================================= */
+const heroList = document.getElementById('heroList');
+const navLinks = document.getElementById('navLinks');
+const workRoot = document.getElementById('workRoot');
+const contactLink = navLinks.querySelector('.nav__contact');
+
+CATS.forEach(cat=>{
+  const count = WORKS.filter(w=>w.cat===cat.id).length;
+
+  /* --- Hero 一列 --- */
+  const li = document.createElement('li');
+  li.className = 'hero__row';
+  li.dataset.wash = cat.wash;
+  li.innerHTML = `
+    <span class="hero__chip" style="background:${cat.color}"></span>
+    <span class="hero__idx">${cat.idx}</span>
+    <span class="hero__name">${cat.zh}<span class="en">${cat.en}</span></span>
+    <span class="hero__count">(${count})</span>
+    <span class="hero__arrow">→</span>`;
+  li.addEventListener('click', ()=> scrollToId(cat.id));
+  li.addEventListener('mouseenter', ()=> setWash(cat.wash));
+  li.tabIndex = 0;
+  li.setAttribute('role','link');
+  li.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();scrollToId(cat.id);} });
+  heroList.appendChild(li);
+
+  /* --- 導覽連結（插在「聯絡」之前） --- */
+  const a = document.createElement('a');
+  a.href = '#'+cat.id;
+  a.textContent = cat.zh.length>7 ? cat.zh.slice(0,6)+'…' : cat.zh;
+  a.title = cat.zh;
+  a.addEventListener('click', e=>{ e.preventDefault(); scrollToId(cat.id); });
+  navLinks.insertBefore(a, contactLink);
+
+  /* --- 作品區塊 --- */
+  const section = document.createElement('section');
+  section.className = 'section';
+  section.id = cat.id;
+
+  const cards = WORKS
+    .map((w,i)=>({w,i}))                      // 保留全域索引 i，供燈箱前後切換使用
+    .filter(x=>x.w.cat===cat.id)
+    .map(({w,i})=>{
+      const isPhone = w.device === 'phone';
+      // 手機作品：把畫面嵌進 iPhone 風格外框；其餘作品：置中留白呈現
+      const media = isPhone
+        ? `<div class="phone"><div class="phone__screen"><img src="${imgUrl(w,'thumb')}" alt="${w.titleEn} — ${w.titleZh}" loading="lazy"></div></div>`
+        : `<img src="${imgUrl(w,'thumb')}" alt="${w.titleEn} — ${w.titleZh}" loading="lazy">`;
+      return `
+    <article class="work reveal">
+      <button class="work__media${isPhone?' is-phone':''}" type="button" data-cursor="view" data-index="${i}"
+              style="--accent:${cat.color}" aria-label="放大檢視：${w.titleEn}">
+        <span class="work__thumb">
+          <!-- 縮圖（picsum 預位圖）。替換時把 imgUrl() 或此 src 改成你的作品圖路徑或 Unsplash 連結 -->
+          ${media}
+          <span class="work__zoom" aria-hidden="true">⤢</span>
+        </span>
+        <span class="work__body">
+          <span class="work__eyebrow">${w.tag} · ${w.year}</span>
+          <span class="work__name">${w.titleEn}</span>
+          <span class="work__sub">${w.titleZh}</span>
+          <span class="work__foot">
+            <span class="client">${w.client}</span>
+            <span class="cta">查看 ›</span>
+          </span>
+        </span>
+      </button>
+    </article>`;
+    }).join('');
+
+  section.innerHTML = `
+    <div class="wrap">
+      <div class="section__head reveal" style="--accent-cat:${cat.color}">
+        <div class="section__title">
+          <div class="section__kicker">
+            <span class="section__swatch" style="background:${cat.color}"></span>
+            <span>${cat.idx} · ${cat.en}</span>
+          </div>
+          <h2 class="section__h">${cat.zh}<span class="en">共 ${count} 個作品</span></h2>
+          <p class="section__intro">${cat.intro}</p>
+        </div>
+        <div class="section__count">${cat.idx}</div>
+      </div>
+      <div class="grid">${cards}</div>
+    </div>`;
+  workRoot.appendChild(section);
+});
+
+/* =============================================================
+   合作客戶跑馬燈（四色方塊輪替，重複兩份達成無縫循環）
+   ============================================================= */
+(function(){
+  const track = document.getElementById('partnersTrack');
+  if(!track) return;
+  const clients = [
+    'Environmental Protection Department','Department of Health','Abbott','K11 Art Mall',
+    'HKBN × TVB','Singular Optical','Dishi Impex Limited','Sedan Chair Race Charities Fund','Diabetes Hong Kong'
+  ];
+  const colors = ['var(--kv)','var(--digital)','var(--brand)','var(--spatial)'];
+  const items = clients.map((c,i)=>`<div class="partners__item"><span class="sq" style="background:${colors[i%4]}"></span>${c}</div>`).join('');
+  track.innerHTML = items + items;   // ×2 → translateX(-50%) 無縫
+})();
+
+/* =============================================================
+   Hero 背景色切換
+   ============================================================= */
+const hero = document.getElementById('top');
+function setWash(color){
+  hero.style.setProperty('--wash', color);
+  hero.classList.add('is-active');
+}
+function resetWash(){
+  hero.style.setProperty('--wash', 'var(--base)');
+  hero.classList.remove('is-active');
+}
+heroList.addEventListener('mouseenter', ()=> heroList.classList.add('is-hovering'));
+heroList.addEventListener('mouseleave', ()=>{ heroList.classList.remove('is-hovering'); resetWash(); });
+
+/* =============================================================
+   平滑滾動到指定區塊
+   ============================================================= */
+function scrollToId(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* =============================================================
+   自訂游標（眼睛特效）—— 觸控裝置 / 減少動態時自動停用
+   ============================================================= */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+
+if(!reduceMotion && !coarse){
+  document.body.classList.add('has-cursor');
+  const cursor = document.getElementById('cursor');
+  let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+
+  window.addEventListener('mousemove', e=>{ mx = e.clientX; my = e.clientY; }, {passive:true});
+  document.addEventListener('mouseleave', ()=> cursor.classList.add('is-hidden'));
+  document.addEventListener('mouseenter', ()=> cursor.classList.remove('is-hidden'));
+
+  function loop(){
+    cx += (mx - cx) * 0.18;
+    cy += (my - cy) * 0.18;
+    cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* 移到作品圖片上 → 游標放大並顯示「查看作品」 */
+  document.querySelectorAll('[data-cursor="view"]').forEach(el=>{
+    el.addEventListener('mouseenter', ()=> cursor.classList.add('is-view'));
+    el.addEventListener('mouseleave', ()=> cursor.classList.remove('is-view'));
+  });
+}
+
+/* =============================================================
+   捲動進場動畫（IntersectionObserver）
+   ============================================================= */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{ threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* =============================================================
+   聯絡表單（純前端示範：驗證 + 成功提示，不送出到伺服器）
+   ============================================================= */
+const form = document.getElementById('form');
+const note = document.getElementById('formNote');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const name  = form.name.value.trim();
+  const email = form.email.value.trim();
+  const msg   = form.message.value.trim();
+  const valid = name && msg && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if(!valid){
+    note.textContent = '請填寫姓名、有效電郵與訊息內容。';
+    note.style.color = '#F0956F';
+    note.classList.add('show');
+    return;
+  }
+  /* TODO: 這裡串接你的後端 / 表單服務（如 Formspree、EmailJS）即可真正寄出 */
+  note.textContent = `收到了，${name} — 謝謝你的訊息，我會盡快回覆。`;
+  note.style.color = '#7CCF9B';
+  note.classList.add('show');
+  form.reset();
+});
+
+/* =============================================================
+   導覽列文字顏色：捲離 Hero 後轉為深色（確保在淺底可讀）
+   ============================================================= */
+const nav = document.getElementById('nav');
+const navIO = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    // 仍在 Hero 內：文字用白色由 Hero 的 is-active 控制；離開後固定深色
+    nav.style.color = entry.isIntersecting ? '' : 'var(--ink)';
+  });
+},{ threshold:0.15 });
+navIO.observe(hero);
+
+/* =============================================================
+   燈箱：點擊作品放大檢視（前後切換 / 鍵盤 / 背景關閉 / 影像淡入）
+   ============================================================= */
+(function(){
+  const lb        = document.getElementById('lightbox');
+  const lbWrap    = document.getElementById('lbWrap');
+  const lbImg     = document.getElementById('lbImg');
+  const lbTitle   = document.getElementById('lbTitle');
+  const lbMeta    = document.getElementById('lbMeta');
+  const lbConcept = document.getElementById('lbConcept');
+  const lbCount   = document.getElementById('lbCount');
+  const lbSwatch  = document.getElementById('lbSwatch');
+  const cursor    = document.getElementById('cursor');
+  const catById   = Object.fromEntries(CATS.map(c=>[c.id, c]));
+  const pad = n => String(n).padStart(2,'0');
+  let current = 0, lastFocus = null;
+
+  function render(){
+    const w = WORKS[current];
+    const cat = catById[w.cat];
+    lbWrap.classList.toggle('is-phone', w.device === 'phone');   // 手機作品 → 套裝置外框
+    lbSwatch.style.background = cat.color;
+    lbTitle.textContent   = w.titleEn;
+    lbMeta.textContent    = w.tag + ' · ' + w.year + ' · ' + w.client;
+    lbConcept.textContent = w.titleZh + '　—　' + w.concept;
+    lbCount.textContent   = pad(current+1) + ' / ' + pad(WORKS.length);
+    /* 放大圖淡入（載入完成才顯示，避免閃爍） */
+    lbImg.style.opacity = 0;
+    const url = imgUrl(w, 'large');
+    const pre = new Image();
+    const reveal = ()=>{ lbImg.src = url; lbImg.alt = w.titleEn + ' — ' + w.titleZh; lbImg.style.opacity = 1; };
+    pre.onload = reveal; pre.onerror = reveal; pre.src = url;
+  }
+  function open(i){
+    current = i; lastFocus = document.activeElement;
+    render();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+    if(cursor) cursor.classList.remove('is-view');
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function go(dir){ current = (current + dir + WORKS.length) % WORKS.length; render(); }
+
+  /* 每張作品縮圖 → 點擊開啟燈箱 */
+  document.querySelectorAll('.work__media').forEach(btn=>{
+    btn.addEventListener('click', ()=> open(parseInt(btn.dataset.index, 10)));
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', ()=> go(-1));
+  document.getElementById('lbNext').addEventListener('click', ()=> go(1));
+  lb.addEventListener('click', e=>{ if(e.target === lb) close(); });   // 點背景關閉
+  window.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowLeft')  go(-1);
+    else if(e.key === 'ArrowRight') go(1);
+  });
+
+  /* 手機左右滑動切換（touch swipe） */
+  let sx = 0, sy = 0, tracking = false;
+  lb.addEventListener('touchstart', e=>{
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  lb.addEventListener('touchend', e=>{
+    if(!tracking) return; tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4){   // 水平滑動才觸發
+      go(dx < 0 ? 1 : -1);
+    }
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
